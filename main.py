@@ -1,3 +1,4 @@
+
 import json
 import os
 import re
@@ -145,6 +146,7 @@ def load_miniblast_proteins() -> list[dict[str, Any]]:
                         SELECT 1
                         FROM entries e
                         WHERE e.protein_id = p.id
+                          AND e.is_function_defined = 1
                     ) THEN 1
                     ELSE 0
                 END AS is_function_defined
@@ -591,3 +593,4 @@ def classifier(request: ClassifierRequest) -> dict[str, Any]:
         raise HTTPException(status_code=500, detail=str(error)) from error
     finally:
         shutil.rmtree(temporary_directory, ignore_errors=True)
+
